@@ -1,0 +1,5 @@
+# cargo-audit の設定。CIは `--deny warnings` で走らせるので、
+# ここに挙げていないアドバイザリが1件でも出ればビルドが落ちる。
+
+[advisories]
+ignore = []
