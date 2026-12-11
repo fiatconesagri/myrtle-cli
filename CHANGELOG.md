@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `text-align` now moves inline images and `inline-block` boxes along with the text (#19).
+  A line box keeps its text runs and its atomic inline boxes (`<img>`, `display: inline-block`,
+  form controls) in separate lists, and the alignment step only shifted the runs, so a
+  right-aligned header rendered its title on the right and its logo flush left. A line that
+  held nothing but boxes was also always aligned left, because the value was read from the
+  first text span; it is now taken from the containing block instead. `justify` counts the
+  space before a box as a justification opportunity and shifts the box together with the
+  words around it, rather than pushing the words into it.
 - Stop rounding flex and grid item sizes to whole pixels (#15). taffy rounds its final
   layout to integers so that a rasteriser does not leave gaps or overlaps between boxes;
   the output here is PDF, which has no such constraint, and the rounding truncated the
